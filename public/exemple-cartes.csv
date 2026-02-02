@@ -1,0 +1,13 @@
+Nom,Description,Type,PV,Rareté,Attaques,Exclus,Bonus
+Dracaufeu,Pokémon légendaire capable de cracher des flammes à plus de 1000°C,Feu,180,Ultra Rare,"Lance-Flammes|Feu,Feu|120|Défausse une énergie Feu;Explosion Infernale|Feu,Feu,Feu|200|Ce Pokémon subit 50 dégâts",Oui,+20 contre Plante
+Tortank,Maître de l'eau avec ses canons dorsaux,Eau,170,Rare Holo,"Hydrocanon|Eau,Eau|100|;Surf|Eau,Incolore|60|",Non,
+Florizarre,Pokémon massif avec une fleur géante sur le dos,Plante,160,Rare,"Fouet Lianes|Plante,Incolore|80|;Vampigraine|Plante|40|Soigne 20 PV",Non,
+Pikachu,La souris électrique la plus célèbre du monde,Électrique,60,Commune,"Éclair|Électrique|30|Lance une pièce. Si c'est face, la Défense du Pokémon Adverse -20;Tonnerre|Électrique,Électrique|60|",Non,
+Raichu,Évolution de Pikachu aux pouvoirs électriques décuplés,Électrique,90,Peu commune,"Queue de Fer|Incolore,Incolore|40|;Fatal-Foudre|Électrique,Électrique,Incolore|90|Ce Pokémon subit 30 dégâts",Non,
+Mewtwo,Pokémon psychique créé par manipulation génétique,Psy,120,Secrète,"Ball'Ombre|Psy,Incolore|50|;Psyko|Psy,Psy,Incolore|120|",Oui,Immunisé aux effets
+Lucario,Expert du combat avec une aura spéciale,Combat,110,Rare,"Poing Météore|Combat,Combat|80|;Close Combat|Combat,Combat,Incolore|120|Ce Pokémon subit 30 dégâts",Non,
+Ténéfix,Pokémon des ténèbres aux yeux perçants,Obscurité,70,Commune,"Griffe|Obscurité|30|;Morsure|Obscurité,Incolore|50|",Non,
+Métaloss,Pokemon de métal au puissant cerveau,Métal,140,Rare Holo,"Poing Météore|Métal,Métal|90|;Marteau de Glace|Métal,Métal,Incolore|130|",Non,
+Gardevoir,Pokémon fée protecteur et gracieux,Fée,110,Rare,"Psyko|Fée,Fée|70|;Pouvoir Lunaire|Fée,Fée,Incolore|110|",Non,
+Rayquaza,Dragon légendaire gardien du ciel,Dragon,200,Ultra Rare,"Dracochoc|Dragon,Dragon,Incolore|150|Ce Pokémon ne peut pas attaquer au tour suivant;Dragon Ascendant|Dragon,Dragon,Incolore,Incolore|240|Défausse 2 énergies",Oui,+30 contre Dragon
+Évoli,Pokémon aux multiples évolutions possibles,Normal,50,Commune,"Charge|Incolore|20|;Adaptation|Normal,Incolore|40|",Non,

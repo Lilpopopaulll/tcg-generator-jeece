@@ -1,63 +1,142 @@
-import Image from "next/image";
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import { Card as CardType, CardTemplate } from '@/types/card';
+import TemplateManager from '@/components/TemplateManager';
+import CardGenerator from '@/components/CardGenerator';
+import { Upload, Table2, Layers, BarChart3, Star } from 'lucide-react';
+import { parseExcelToCards } from '@/lib/excel';
 
 export default function Home() {
+  const [cards, setCards] = useState<CardType[]>([]);
+  const [templates, setTemplates] = useState<CardTemplate[]>([]);
+  const [activeTab, setActiveTab] = useState<'generator' | 'templates'>('generator');
+
+  const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    try {
+      const importedCards = await parseExcelToCards(file);
+      setCards(prev => [...prev, ...importedCards]);
+      alert(`${importedCards.length} carte(s) importée(s) avec succès !`);
+    } catch (error) {
+      alert('Erreur lors de l\'import du fichier Excel');
+      console.error(error);
+    }
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen bg-[#fafafa]">
+      {/* Header */}
+      <header className="border-b border-gray-200 bg-white sticky top-0 z-50">
+        <div className="w-full px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-black rounded-lg flex items-center justify-center">
+                <Layers className="text-white" size={20} />
+              </div>
+              <div>
+                <h1 className="text-xl font-semibold text-gray-900">TCG Generator</h1>
+                <p className="text-xs text-gray-500">Créez vos cartes personnalisées</p>
+              </div>
+            </div>
+
+            <nav className="flex items-center gap-3">
+              <Link href="/cards" className="btn-secondary">
+                <Table2 size={16} />
+                <span>Tableau</span>
+              </Link>
+
+              <label className="btn-primary cursor-pointer">
+                <Upload size={16} />
+                <span>Importer</span>
+                <input
+                  type="file"
+                  accept=".xlsx,.xls"
+                  onChange={handleFileUpload}
+                  className="hidden"
+                />
+              </label>
+            </nav>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+      </header>
+
+      {/* Main Content */}
+      <main className="w-full px-6 py-8">
+        {/* Stats */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div className="stat-card">
+            <div className="flex items-center justify-between mb-3">
+              <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
+                <BarChart3 size={20} className="text-gray-700" />
+              </div>
+              <span className="text-2xl font-semibold text-gray-900">{cards.length}</span>
+            </div>
+            <p className="text-sm font-medium text-gray-600">Total des cartes</p>
+            <p className="text-xs text-gray-500 mt-1">Cartes dans votre collection</p>
+          </div>
+
+          <div className="stat-card">
+            <div className="flex items-center justify-between mb-3">
+              <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
+                <Layers size={20} className="text-gray-700" />
+              </div>
+              <span className="text-2xl font-semibold text-gray-900">{templates.length}</span>
+            </div>
+            <p className="text-sm font-medium text-gray-600">Templates</p>
+            <p className="text-xs text-gray-500 mt-1">Designs personnalisés</p>
+          </div>
+
+          <div className="stat-card">
+            <div className="flex items-center justify-between mb-3">
+              <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
+                <Star size={20} className="text-gray-700" />
+              </div>
+              <span className="text-2xl font-semibold text-gray-900">
+                {cards.filter(c => c.isExclusive).length}
+              </span>
+            </div>
+            <p className="text-sm font-medium text-gray-600">Cartes exclusives</p>
+            <p className="text-xs text-gray-500 mt-1">Éditions limitées</p>
+          </div>
+        </div>
+
+        {/* Tabs */}
+        <div className="border-b border-gray-200 mb-8">
+          <div className="flex gap-1">
+            <button
+              onClick={() => setActiveTab('generator')}
+              className={`tab ${activeTab === 'generator' ? 'tab-active' : ''}`}
+            >
+              Générateur de cartes
+            </button>
+            <button
+              onClick={() => setActiveTab('templates')}
+              className={`tab ${activeTab === 'templates' ? 'tab-active' : ''}`}
+            >
+              Gestion des templates
+            </button>
+          </div>
+        </div>
+
+        {/* Tab Content */}
+        <div className="animate-fadeIn">
+          {activeTab === 'generator' && (
+            <CardGenerator cards={cards} templates={templates} />
+          )}
+          {activeTab === 'templates' && (
+            <TemplateManager
+              templates={templates}
+              onAddTemplate={(template) => setTemplates(prev => [...prev, template])}
+              onDeleteTemplate={(id) => setTemplates(prev => prev.filter(t => t.id !== id))}
+              onUpdateTemplate={(template) =>
+                setTemplates(prev => prev.map(t => t.id === template.id ? template : t))
+              }
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          )}
         </div>
       </main>
     </div>
